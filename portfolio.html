@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel P. – portfolio</title>
+<meta name="description" content="Aplikacje, które zastępują ręczną pracę w Excelu, oraz montaż filmów. Daniel P.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident freelancer site: plain words, real work, no slogans
+   IDEA an editing timeline: the same desk cuts video clips and builds apps, so his projects sit on the tracks like clips
+   PICTURE a dark editor timeline under the headline: clip track with real screenshots and showreel frames, captions track, audio waveform, moving playhead
+   COLOUR white ground, near-black ink, record-red accent for actions and playhead, graphite panel for the editor
+   TYPE Archivo expanded 800 titles + Archivo text
+   LAYOUT headline across the top, timeline full width beneath; then services in two columns, projects 2×2, showreel beside its text; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111215);--soft:light-dark(#f4f4f2,#1a1b1f);--ink:light-dark(#15171c,#eeeef0);--mute:light-dark(#5b606a,#a4a8b0);--line:light-dark(#e3e3df,#2c2e34);--red:light-dark(#d63b22,#ff6a4d);--redb:light-dark(#d63b22,#e2492e);--teal:light-dark(#0e6f78,#5cc7cf);--ed:#1c1e23;--ed2:#262930;--edl:#3a3d45}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;min-height:64px;padding-block:8px}
+.logo{font-weight:800;font-stretch:115%;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:9px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.nav nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;min-height:46px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--redb);border-color:var(--redb);color:#fff}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1,h2,h3{font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,64px);font-weight:800;max-width:17ch}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:58ch;margin:18px 0 0}
+.hero{padding-top:clamp(36px,6vw,72px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.tl{margin-top:clamp(32px,5vw,56px);background:var(--ed);border-radius:16px;padding:14px 14px 16px;color:#cfd2d8;box-shadow:0 1px 0 #ffffff10 inset;overflow:hidden}
+.tlbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9da2ab;padding:0 4px 10px;gap:12px}
+.tlbar b{color:#fff;font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--edl)}.dots i:first-child{background:#e2492e}
+.tlgrid{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 8px;position:relative}
+.lab{font-size:13px;color:#8d929b;display:flex;align-items:center;justify-content:flex-end;padding-right:4px}
+.ruler{height:22px;position:relative;border-bottom:1px solid var(--edl)}
+.ruler span:first-child{transform:none}.ruler span{position:absolute;bottom:3px;font-size:12px;color:#7c818a;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.ruler span::after{content:"";position:absolute;left:50%;top:16px;width:1px;height:5px;background:var(--edl)}
+.track{position:relative;height:40px;background:var(--ed2);border-radius:8px}
+.track.v{height:clamp(70px,9vw,112px)}
+.clip{position:absolute;top:4px;bottom:4px;border-radius:6px;overflow:hidden;background:#444 center/cover no-repeat;box-shadow:0 0 0 1.5px #0006 inset}
+.clip span{position:absolute;left:8px;bottom:6px;font-size:13px;font-weight:700;color:#fff;background:#000a;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.cap{position:absolute;top:6px;bottom:6px;border-radius:5px;background:#3d3a8f;color:#e7e6ff;font-size:13px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.cap.d{background:#0e5c63;color:#d7fbff}
+.wave{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.ph{position:absolute;top:0;bottom:0;width:2px;background:var(--red);left:calc(72px + 10%);z-index:3;pointer-events:none}
+.ph::before{content:"";position:absolute;top:-2px;left:-6px;border:7px solid transparent;border-top:9px solid var(--red)}
+@media (prefers-reduced-motion:no-preference){.ph{animation:play 16s linear infinite}@keyframes play{from{left:72px}to{left:calc(100% - 2px)}}}
+section{padding-block:clamp(56px,8vw,104px)}
+.kick{display:block;font-size:15px;color:var(--red);font-weight:700;margin-bottom:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
+.svc{border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;background:var(--bg)}
+.svc.a{border-top:5px solid var(--teal)}.svc.b{border-top:5px solid var(--red)}
+.svc p{color:var(--mute);margin:8px 0 14px}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.svc li{padding-left:26px;position:relative}
+.svc li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:12px;border-radius:3px;background:var(--teal)}
+.svc.b li::before{background:var(--red);border-radius:50%}
+.band{background:var(--soft)}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .shot{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--soft)}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .4s}
+.card:hover .shot img{transform:scale(1.02)}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;color:var(--teal);border:1px solid color-mix(in srgb,var(--teal) 40%,transparent);border-radius:99px;padding:1px 10px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card p b{color:var(--ink);font-weight:600}
+.card .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--red);text-decoration:none}
+.card .go:hover{text-decoration:underline}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.vid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:34px;align-items:center;margin-top:34px}
+.vid video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;box-shadow:0 18px 40px -20px #0008}
+.vid ul{padding-left:20px;margin:14px 0}
+.credit{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.step{padding:22px;border-right:1px solid var(--line);position:relative;background:var(--bg)}
+.step:last-child{border-right:0}
+.step b{display:block;font-size:19px;font-stretch:110%;margin-bottom:6px}
+.step p{margin:0;color:var(--mute);font-size:16px}
+.step::after{content:"→";position:absolute;right:-11px;top:22px;background:var(--bg);color:var(--red);font-weight:800;z-index:1;width:20px;text-align:center}
+.step:last-child::after{display:none}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.about p{margin:0 0 14px}
+.facts{display:grid;gap:12px;margin-top:4px}
+.facts div{border-left:3px solid var(--red);padding:2px 0 2px 14px}
+.facts b{display:block;font-size:17px}
+.facts span{color:var(--mute);font-size:15px}
+.contact{background:var(--ed);color:#eceef2;border-radius:22px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+.contact h2{color:#fff}
+.contact p{color:#b5b9c1;margin:14px 0 0}
+.mail{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mail .addr{font-size:clamp(18px,2vw,24px);font-weight:700;color:#fff;overflow-wrap:anywhere}
+.mail .btn{border-color:#fff;color:#fff}
+.mail .btn.pri{border-color:var(--redb)}
+.mail .row{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding-block:34px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:50}
+.toast[hidden]{display:none}
+@media(max-width:900px){.vid,.about,.contact{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}.step:nth-child(2)::after{display:none}}
+@media(max-width:700px){.two,.proj{grid-template-columns:minmax(0,1fr)}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav nav a{flex:none}.nav .btn{padding:9px 14px;min-height:40px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid var(--line)}.step::after{display:none}.tlgrid{grid-template-columns:44px minmax(0,1fr)}.lab{font-size:12px}.clip span{font-size:12px;left:5px}.ph{left:calc(52px + 10%)}@keyframes play{from{left:52px}to{left:calc(100% - 2px)}}.hide-s{display:none}.ruler .odd{display:none}.clip span{display:none}.clip:last-child span{display:block}.cap{font-size:12px;padding:0 5px}.cap.d{font-size:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="logo" href="#start"><i></i>Daniel P.</a>
+  <nav aria-label="Sekcje"><a href="#uslugi">Usługi</a><a href="#projekty">Projekty</a><a href="#wideo">Wideo</a><a href="#jak">Jak pracuję</a><a href="#o-mnie">O mnie</a></nav>
+  <a class="btn pri" href="#projekty">Projekty</a>
+</div></header>
+
+<main id="start">
+<div class="wrap hero">
+  <h1>Automatyzuję pracę w Excelu i montuję filmy</h1>
+  <p class="lead">Buduję aplikacje, które zastępują ręczne raporty, cenniki i rozliczenia. Montuję też wideo: rolki do social mediów, filmy z wyjazdów i materiały dla firm, razem z napisami.</p>
+  <div class="cta"><a class="btn pri" href="#projekty">Zobacz projekty</a><a class="btn" href="#wideo">Obejrzyj showreel</a></div>
+
+  <div class="tl" aria-label="Oś czasu z projektami Daniela P.: generator cenników, aplikacja raportowa, panel podwykonawców, silnik dostępności i showreel">
+    <div class="tlbar"><div class="dots"><i></i><i></i><i></i></div><span><b>Portfolio_2026</b> · <span class="hide-s">aplikacje i wideo · </span>00:01:04</span><span class="hide-s">30 kl./s</span></div>
+    <div class="tlgrid" id="tlgrid">
+      <span></span><div class="ruler" id="ruler"></div>
+      <span class="lab">Napisy</span><div class="track" id="trC"></div>
+      <span class="lab">Obraz</span><div class="track v" id="trV"></div>
+      <span class="lab">Dźwięk</span><div class="track"><svg class="wave" id="wave" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div class="ph" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+<section id="uslugi"><div class="wrap">
+  <span class="kick">Usługi</span>
+  <h2>Dwie specjalności, jedno podejście: ma działać</h2>
+  <div class="two">
+    <div class="svc a">
+      <h3>Automatyzacja i aplikacje</h3>
+      <p>Dla firm, które tracą godziny na ręcznej pracy w arkuszach.</p>
+      <ul>
+        <li>Raporty i analizy z eksportów systemu, z eksportem do Excela</li>
+        <li>Cenniki, oferty i zestawienia generowane do PDF i Excela</li>
+        <li>Panele dla zespołu, partnerów i podwykonawców ze statusami i akceptacją</li>
+        <li>Wyliczenia według waszych reguł: stawki, rabaty, dostępność</li>
+        <li>Integracje z SharePointem i powiadomienia w Teams</li>
+      </ul>
+    </div>
+    <div class="svc b">
+      <h3>Montaż wideo</h3>
+      <p>Dla firm i twórców, którzy mają materiał, a brakuje im czasu na montaż.</p>
+      <ul>
+        <li>Rolki i krótkie formy w pionie do social mediów</li>
+        <li>Filmy z wyjazdów, wydarzeń i realizacji</li>
+        <li>Materiały wideo dla firm</li>
+        <li>Napisy do filmów</li>
+        <li>Montaż pod rytm muzyki, animowane mapy tras</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="projekty" class="band"><div class="wrap">
+  <span class="kick">Projekty</span>
+  <h2>Działające wersje demonstracyjne</h2>
+  <p class="lead">Każde demo powstało na podstawie narzędzia, które zbudowałem i z którego korzystam w codziennej pracy. Możesz w nie kliknąć i sprawdzić, jak działają.</p>
+  <div class="proj">
+    <article class="card"><a class="shot" href="demo/cenniki.html" aria-label="Otwórz demo generatora cenników"><img src="img/cenniki.jpg" alt="Widok cennika klienta z osią wersji i tabelą cen" loading="lazy"></a>
+      <div class="body"><div class="tags"><span>Python</span><span>Excel</span><span>PDF</span></div>
+      <h3>Generator cenników B2B</h3>
+      <p><b>Problem:</b> cenniki klientów w osobnych plikach i ręczne poprawki po każdej negocjacji.</p>
+      <p><b>Rozwiązanie:</b> cenniki z wersjami i datą obowiązywania, PDF i Excel jednym kliknięciem, zbiorcza tablica cen na dowolny dzień.</p>
+      <a class="go" href="demo/cenniki.html">Otwórz demo →</a></div></article>
+    <article class="card"><a class="shot" href="demo/raporty.html" aria-label="Otwórz demo aplikacji raportowej"><img src="img/raporty.jpg" alt="Raport sieci punktów z wykresem miesięcznym i odsetkiem odmów" loading="lazy"></a>
+      <div class="body"><div class="tags"><span>Analiza danych</span><span>CSV / Excel</span><span>Dashboard</span></div>
+      <h3>Aplikacja raportowa dla sieci punktów</h3>
+      <p><b>Problem:</b> comiesięczny raport składany godzinami w Excelu.</p>
+      <p><b>Rozwiązanie:</b> wgrywasz plik wsadowy i od razu masz realizację, odmowy, utracony przychód i obsadę w każdym mieście.</p>
+      <a class="go" href="demo/raporty.html">Otwórz demo →</a></div></article>
+    <article class="card"><a class="shot" href="demo/panel.html" aria-label="Otwórz demo panelu podwykonawców"><img src="img/panel.jpg" alt="Lista zleceń ekipy i karta zlecenia z podpowiedzią dodatków" loading="lazy"></a>
+      <div class="body"><div class="tags"><span>Aplikacja webowa</span><span>Obieg dokumentów</span><span>Teams</span></div>
+      <h3>Panel podwykonawców z rozliczeniami</h3>
+      <p><b>Problem:</b> zlecenia mailem i telefonem, rozliczenia w różnych formach, poprawki w długich wątkach.</p>
+      <p><b>Rozwiązanie:</b> wspólny panel dla ekipy i biura: etapy zlecenia, rozliczenie liczone ze stawek, akceptacja i powiadomienia.</p>
+      <a class="go" href="demo/panel.html">Otwórz demo →</a></div></article>
+    <article class="card"><a class="shot" href="demo/dostepnosc.html" aria-label="Otwórz demo silnika dostępności"><img src="img/dostepnosc.jpg" alt="Wynik wyszukiwania sprzętu z drabinką kroków i grafikiem maszyn" loading="lazy"></a>
+      <div class="body"><div class="tags"><span>Logika biznesowa</span><span>Rezerwacje</span></div>
+      <h3>Silnik dostępności z zamiennikami</h3>
+      <p><b>Problem:</b> gdy sprzęt jest zajęty, każdy pracownik sam szuka, co zaproponować w zamian.</p>
+      <p><b>Rozwiązanie:</b> zawsze ta sama kolejność: model, zamiennik, klasa wyżej, inny oddział z transportem, albo najbliższy wolny termin.</p>
+      <a class="go" href="demo/dostepnosc.html">Otwórz demo →</a></div></article>
+  </div>
+  <p class="note">Firmy, klienci i liczby w demach są fikcyjne.</p>
+</div></section>
+
+<section id="wideo"><div class="wrap">
+  <span class="kick">Wideo</span>
+  <h2>Showreel 2026</h2>
+  <div class="vid">
+    <video controls preload="none" playsinline poster="img/showreel.jpg" src="video/showreel.mp4" aria-label="Showreel 2026, 64 sekundy"></video>
+    <div>
+      <p style="margin:0">Minuta z moich filmów z podróży po Chorwacji i Turcji: ujęcia z drona, krajobrazy, nagrania z drogi i z samolotu oraz animowana trasa na mapie, cięte pod rytm.</p>
+      <ul><li>Rolki w pionie i filmy w poziomie</li><li>Napisy do filmów</li><li>Gotowy plik pod konkretną platformę</li></ul>
+      <p class="credit">Zdjęcia i montaż: Daniel P.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="jak" class="band"><div class="wrap">
+  <span class="kick">Jak pracuję</span>
+  <h2>Bez niespodzianek po drodze</h2>
+  <div class="steps">
+    <div class="step"><b>Rozmowa</b><p>Jak to robicie dziś i co najbardziej boli.</p></div>
+    <div class="step"><b>Wycena</b><p>Zakres i cena na piśmie, zanim zacznę.</p></div>
+    <div class="step"><b>Wersja testowa</b><p>Sprawdzacie na swoich danych albo materiałach.</p></div>
+    <div class="step"><b>Oddanie</b><p>Wdrożenie lub gotowe pliki, krótka instrukcja i wsparcie.</p></div>
+  </div>
+</div></section>
+
+<section id="o-mnie"><div class="wrap about">
+  <div><span class="kick">O mnie</span><h2>Wiem, jak wygląda praca po drugiej stronie arkusza</h2></div>
+  <div>
+    <p>Na co dzień pracuję w dużej firmie usługowej. Tam powstały narzędzia, z których sam korzystam: generator cenników, raporty z sieci punktów, panel rozliczeń z partnerami i system sprawdzania dostępności. Dlatego robię rzeczy, które mają działać w poniedziałek rano, a nie tylko dobrze wyglądać na prezentacji.</p>
+    <p>Po godzinach nagrywam i montuję filmy, od surowego materiału po gotowy plik z muzyką i napisami.</p>
+    <div class="facts"><div><b>Aplikacje</b><span>Python, SQLite, Excel, PDF, SharePoint, Teams</span></div><div><b>Wideo</b><span>Montaż, napisy, rolki pionowe, ujęcia z drona</span></div><div><b>Współpraca</b><span>Zdalnie, także przez Useme z fakturą</span></div></div>
+  </div>
+</div></section>
+
+</main>
+<footer class="wrap"><span>© 2026 Daniel P.</span><span>Automatyzacja i montaż wideo</span></footer>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const TOT=64;
+const V=[[0,9,'cenniki','Cenniki'],[9,19,'raporty','Raporty'],[19,30,'panel','Panel'],[30,40,'dostepnosc','Dostępność'],[40,64,'showreel','Showreel']];
+$('#trV').innerHTML=V.map(([a,b,img,l])=>`<div class="clip" style="left:calc(${a/TOT*100}% + 2px);width:calc(${(b-a)/TOT*100}% - 4px);background-image:url(img/${img}.jpg)"><span>${l}</span></div>`).join('');
+const C=[[1,8,'Excel → PDF',1],[10,18,'CSV → raport',1],[20,29,'Rozliczenia',1],[31,39,'Zamienniki',1],[42,52,'Napisy',0],[54,63,'Daniel P.',0]];
+$('#trC').innerHTML=C.map(([a,b,l,d])=>`<div class="cap${d?' d':''}" style="left:${a/TOT*100}%;width:${(b-a)/TOT*100}%">${l}</div>`).join('');
+$('#ruler').innerHTML=[0,8,16,24,32,40,48,56,64].map(s=>`<span class="${s%16?'odd':''}" style="left:${Math.min(s/TOT*100,96.5)}%">${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}</span>`).join('');
+const w=$('#wave');
+const draw=()=>{const W=w.clientWidth,H=w.clientHeight;if(!W)return;let s=7,r=()=>(s=s*16807%2147483647)/2147483647,d='';const n=Math.floor(W/3);
+  for(let i=0;i<n;i++){const t=i/n,env=t<.62?(.35+.65*Math.abs(Math.sin(t*40))*.6+.25*r()):(.5+.5*r())*(t>.92?(1-t)/.08:1);const h=Math.max(1,env*(H/2-2));const x=i*3+1;d+=`M${x} ${H/2-h}V${H/2+h}`}
+  w.setAttribute('viewBox',`0 0 ${W} ${H}`);w.innerHTML=`<path d="${d}" stroke="#4fb58a" stroke-width="2" stroke-linecap="round"/>`};
+const ro=new ResizeObserver(draw);ro.observe(w);
+}
+</script>
+</body>
+</html>
